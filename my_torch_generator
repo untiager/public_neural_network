@@ -1,0 +1,15 @@
+#!/usr/bin/env python3
+
+import sys
+from src.torch_generator import TorchGenerator
+
+
+if __name__ == "__main__":
+    try:
+        torch_generator: TorchGenerator = TorchGenerator()
+        torch_generator.run()
+        exit(0)
+    except Exception as exception:
+        if exception:
+            print(f"An error occurred: {exception}", file=sys.stderr)
+        exit(84)
